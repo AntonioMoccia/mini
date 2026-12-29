@@ -7,7 +7,10 @@ import { usePathname } from 'next/navigation'
 import React, { useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollSmoother } from 'gsap/all'
+import { useLocale } from '../context/locale'
+import { ROUTES } from '../i18n/config'
 import { SOCIAL_LINKS } from '../lib/site'
+import LanguageSwitch from './LanguageSwitch'
 
 const socialLinks = [
     {
@@ -47,11 +50,13 @@ function NavBar() {
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
     const [activeSection, setActiveSection] = React.useState('home');
     const pathname = usePathname();
+    const { locale, t } = useLocale();
+    const home = ROUTES.home[locale];
     const NavItems = [
-        { label: "Home", href: "/", section: 'home' },
-        { label: "La nostra storia", href: "/#storia", section: 'storia' },
-        { label: "Shop", href: "/shop", section: 'shop' },
-        { label: "Contattaci", href: "/#contattaci", section: 'contattaci' },
+        { label: t.nav.home, href: home, section: 'home' },
+        { label: t.nav.story, href: `${home}#storia`, section: 'storia' },
+        { label: t.nav.shop, href: ROUTES.shop[locale], section: 'shop' },
+        { label: t.nav.contact, href: `${home}#contattaci`, section: 'contattaci' },
     ];
     const navItemRef = React.useRef<HTMLDivElement[] | null>([]);
     const navContentRef = React.useRef(null);
@@ -66,7 +71,7 @@ function NavBar() {
             return;
         }
         const hash = href.slice(hashIndex);
-        if (pathname === '/') {
+        if (pathname === home) {
             e.preventDefault();
             const smoother = ScrollSmoother.get();
             if (smoother) {
@@ -77,7 +82,7 @@ function NavBar() {
     };
 
     useEffect(() => {
-        if (pathname !== '/') return;
+        if (pathname !== home) return;
 
         const handleScroll = () => {
             const sections = ['contattaci', 'irpinia', 'storia'];
@@ -97,7 +102,7 @@ function NavBar() {
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [pathname]);
+    }, [pathname, home]);
 
     const tl = React.useRef<gsap.core.Timeline | null>(null);
     useGSAP(() => {
@@ -128,15 +133,15 @@ function NavBar() {
             <nav className="w-full h-full px-8 md:px-12">
                 <div className="flex justify-between h-full items-center">
                     {/* Logo */}
-                    <Link href="/" aria-label="Oleificio Minichiello – Home">
-                        <Image width={32} height={32} alt="Logo Oleificio Minichiello" src="/media/logo.svg" />
+                    <Link href={home} aria-label="Oleificio Minichiello – Home">
+                        <Image width={32} height={32} alt={t.logoAlt} src="/media/logo.svg" />
                     </Link>
 
                     {/* Desktop: nav items + social icons */}
-                    <div className="hidden md:flex items-center gap-10">
-                        <ul className="flex items-center gap-10">
+                    <div className="hidden md:flex items-center gap-6 lg:gap-10">
+                        <ul className="flex items-center gap-6 lg:gap-10">
                             {NavItems.map(({ label, href, section }) => {
-                                const isActive = pathname === '/'
+                                const isActive = pathname === home
                                     ? activeSection === section
                                     : pathname === href;
                                 return (
@@ -166,7 +171,7 @@ function NavBar() {
                         </ul>
 
                         {/* Social icons desktop */}
-                        <div className="flex items-center gap-4 border-l border-white/10 pl-10">
+                        <div className="flex items-center gap-4 border-l border-white/10 pl-6 lg:pl-10">
                             {socialLinks.filter(link => !link.hidden).map(({ name, href, icon }) => (
                                 <a
                                     key={name}
@@ -180,17 +185,24 @@ function NavBar() {
                                 </a>
                             ))}
                         </div>
+
+                        <div className="border-l border-white/10 pl-6 lg:pl-10">
+                            <LanguageSwitch />
+                        </div>
                     </div>
 
-                    {/* Mobile hamburger */}
-                    <button
-                        onClick={handleOpenMenu}
-                        aria-label="Apri menu"
-                        aria-expanded={isMenuOpen}
-                        className="md:hidden cursor-pointer text-white text-sm tracking-widest uppercase font-light"
-                    >
-                        Menu
-                    </button>
+                    {/* Mobile: lingua + hamburger */}
+                    <div className="md:hidden flex items-center gap-6">
+                        <LanguageSwitch />
+                        <button
+                            onClick={handleOpenMenu}
+                            aria-label={t.nav.openMenu}
+                            aria-expanded={isMenuOpen}
+                            className="cursor-pointer text-white text-sm tracking-widest uppercase font-light"
+                        >
+                            {t.nav.menu}
+                        </button>
+                    </div>
 
                     {/* Mobile drawer */}
                     <div
@@ -242,7 +254,7 @@ function NavBar() {
 
                         <button
                             onClick={handleCloseMenu}
-                            aria-label="Chiudi menu"
+                            aria-label={t.nav.closeMenu}
                             className="absolute hover:rotate-90 transition-all duration-150 right-6 top-6 cursor-pointer text-white"
                         >
                             <X size={30} />

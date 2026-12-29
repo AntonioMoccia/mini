@@ -8,6 +8,7 @@ const FROM = process.env.CONTACT_FROM_EMAIL ?? 'Ariella <contatti@oleificiominic
 // Dove vuoi ricevere i messaggi
 const TO = process.env.CONTACT_TO_EMAIL ?? 'info@oleificiominichiello.it';
 
+// Gli errori sono codici: il testo nella lingua giusta è in app/i18n (contact.errors)
 export async function POST(request: Request) {
     try {
         const { nome, email, messaggio } = await request.json();
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
         // Validazione minima lato server
         if (!nome?.trim() || !email?.trim() || !messaggio?.trim()) {
             return NextResponse.json(
-                { error: 'Compila tutti i campi.' },
+                { error: 'missing_fields' },
                 { status: 400 }
             );
         }
@@ -23,7 +24,7 @@ export async function POST(request: Request) {
         const emailValida = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         if (!emailValida) {
             return NextResponse.json(
-                { error: 'Email non valida.' },
+                { error: 'invalid_email' },
                 { status: 400 }
             );
         }
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
         if (error) {
             console.error('Errore invio Resend:', error);
             return NextResponse.json(
-                { error: "Impossibile inviare il messaggio. Riprova più tardi." },
+                { error: 'send_failed' },
                 { status: 502 }
             );
         }
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
     } catch (err) {
         console.error('Errore API contatti:', err);
         return NextResponse.json(
-            { error: 'Errore inatteso.' },
+            { error: 'unexpected' },
             { status: 500 }
         );
     }

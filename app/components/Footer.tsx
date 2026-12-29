@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Script from 'next/script';
+import { useLocale } from '../context/locale';
 import { SOCIAL_LINKS } from '../lib/site';
 
 const socials = [
@@ -37,17 +38,18 @@ const socials = [
     },
 ];
 
-const legalLinks = [
-    { name: 'Privacy Policy', href: 'https://www.iubenda.com/privacy-policy/23359686' },
-    { name: 'Cookie Policy', href: 'https://www.iubenda.com/privacy-policy/23359686/cookie-policy' },
-];
-
 const phones = [
-    { label: 'Telefono', number: '0825 446124', href: 'tel:+390825446124' },
-    { label: 'Cellulare', number: '327 568 0991', href: 'tel:+393275680991' },
-];
+    { key: 'phone', number: '0825 446124', href: 'tel:+390825446124' },
+    { key: 'mobile', number: '327 568 0991', href: 'tel:+393275680991' },
+] as const;
 
 export default function Footer() {
+    const { t } = useLocale();
+    const legalLinks = [
+        { name: t.footer.privacy, href: t.footer.privacyUrl },
+        { name: t.footer.cookies, href: t.footer.cookiesUrl },
+    ];
+
     return (
         <footer className="w-full bg-black py-12 px-8 md:px-12">
             {/* Dati aziendali */}
@@ -57,22 +59,22 @@ export default function Footer() {
                         src="/media/logo.svg"
                         width={32}
                         height={32}
-                        alt="Logo Oleificio Minichiello"
+                        alt={t.logoAlt}
                         className="mx-auto md:mx-0 mb-6"
                     />
                     <address className="not-italic">
                         <p className="text-white">Oleificio di Minichiello Franco e C. S.n.c.</p>
                         <p>Contrada Bosco, 11</p>
-                        <p>83035 Grottaminarda (AV)</p>
+                        <p>{t.footer.city}</p>
                     </address>
                 </div>
                 <div className="md:text-right">
-                    <p>P.IVA 00209370642</p>
-                    {phones.map(({ label, number, href }) => (
+                    <p>{t.footer.vat}</p>
+                    {phones.map(({ key, number, href }) => (
                         <p key={href}>
-                            {label}:{' '}
+                            {t.footer[key]}:{' '}
                             <a href={href} className="whitespace-nowrap hover:text-[#D6AB5D] transition-colors duration-300">
-                                {number}
+                                {t.footer.phonePrefix}{number}
                             </a>
                         </p>
                     ))}
@@ -82,7 +84,7 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                 {/* Copyright */}
                 <p className="text-[#9e9e9e] text-xs tracking-widest uppercase font-light text-center">
-                    © {new Date().getFullYear()} Oleificio Minichiello. Tutti i diritti riservati.
+                    © {new Date().getFullYear()} Oleificio Minichiello. {t.footer.rights}
                 </p>
 
                 {/* Link legali iubenda (aperti in overlay da iubenda.js) */}

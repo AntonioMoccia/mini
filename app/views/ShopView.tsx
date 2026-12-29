@@ -6,9 +6,12 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import NavBar from '../components/NavBar';
 import Footer from '../components/Footer';
+import { useLocale } from '../context/locale';
+import { ROUTES } from '../i18n/config';
 import { MediaQueryProvider } from '../context/responsive';
 
-export default function Shop() {
+export default function ShopView() {
+    const { locale, t } = useLocale();
     const contentRef = useRef(null);
 
     useGSAP(() => {
@@ -27,22 +30,20 @@ export default function Shop() {
                 <main className="flex-1 flex items-center justify-center px-5">
                     <div ref={contentRef} className="max-w-2xl text-center">
                         <p className="text-xs tracking-widest uppercase text-[#D6AB5D] font-light mb-6">
-                            Shop
-                        </p>
+                            {t.shop.eyebrow}                        </p>
                         <h1 className="text-4xl md:text-6xl font-light text-white leading-tight mb-8">
-                            Arriverà presto.
+                            {t.shop.title}
                         </h1>
                         <p className="text-white/70 font-light leading-relaxed mb-12">
-                            Stiamo preparando con cura il nostro shop online per portare l&apos;olio
-                            Ariella direttamente a casa tua. Torna a trovarci tra poco.
+                            {t.shop.text}
                         </p>
 
                         <Link
-                            href="/"
+                            href={ROUTES.home[locale]}
                             className="inline-flex flex-col items-center gap-1 group"
                         >
                             <span className="text-xs tracking-widest uppercase font-light text-white group-hover:text-[#D6AB5D] transition-colors duration-300">
-                                Torna alla home
+                                {t.shop.back}
                             </span>
                             <span className="block h-[1.5px] w-full bg-[#D6AB5D]" />
                         </Link>

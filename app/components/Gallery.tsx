@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import Image from 'next/image';
+import { useLocale } from '../context/locale';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export type GalleryImage = { src: string; alt: string };
@@ -11,6 +12,7 @@ interface GalleryProps {
 }
 
 export default function Gallery({ images }: GalleryProps) {
+    const { t } = useLocale();
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
     const openLightbox = (index: number) => setLightboxIndex(index);
@@ -88,7 +90,7 @@ export default function Gallery({ images }: GalleryProps) {
                     {/* Prev */}
                     <button
                         onClick={(e) => { e.stopPropagation(); prev(); }}
-                        aria-label="Immagine precedente"
+                        aria-label={t.gallery.prev}
                         className="absolute left-4 md:left-8 text-white/70 hover:text-white transition-colors duration-200 cursor-pointer"
                     >
                         <ChevronLeft size={40} strokeWidth={1} />
@@ -97,7 +99,7 @@ export default function Gallery({ images }: GalleryProps) {
                     {/* Next */}
                     <button
                         onClick={(e) => { e.stopPropagation(); next(); }}
-                        aria-label="Immagine successiva"
+                        aria-label={t.gallery.next}
                         className="absolute right-4 md:right-8 text-white/70 hover:text-white transition-colors duration-200 cursor-pointer"
                     >
                         <ChevronRight size={40} strokeWidth={1} />
@@ -106,7 +108,7 @@ export default function Gallery({ images }: GalleryProps) {
                     {/* Close */}
                     <button
                         onClick={closeLightbox}
-                        aria-label="Chiudi galleria"
+                        aria-label={t.gallery.close}
                         className="absolute top-6 right-6 text-white/70 hover:text-white hover:rotate-90 transition-all duration-200 cursor-pointer"
                     >
                         <X size={28} strokeWidth={1.5} />

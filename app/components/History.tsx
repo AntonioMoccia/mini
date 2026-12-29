@@ -2,11 +2,14 @@
 import React from 'react'
 import Link from 'next/link'
 import ImageReveal from './ImageReveal'
+import { useLocale } from '../context/locale'
+import { ROUTES } from '../i18n/config'
 import AnimatedText from '@/app/components/AnimatedText'
 
 //bg-[#D6AB5D] url="/media/GBI01691.jpg"
 
 function History() {
+    const { locale, t } = useLocale()
     return (
 
         <section id="storia" className='px-5 py-20 md:py-24 mb-10 w-screen flex bg-[#D6AB5D] justify-center items-center flex-col'>
@@ -18,23 +21,23 @@ function History() {
                             <div className='w-full '>
                                 <AnimatedText>
                                     <h2 className=' md:text-4xl text-xl font-bold'>
-                                      LA NOSTRA STORIA
+                                      {t.history.title}
                                     </h2>
                                 </AnimatedText>
                             </div>
                             <div className='w-full '>
                                 <AnimatedText>
                                     <p>
-                                       Da oltre 50 anni e tre generazioni, la nostra famiglia vive tra gli oliveti e l’olio, custodendo un sapere che si tramanda nel tempo.
+                                       {t.history.text}
                                     </p>
                                 </AnimatedText>
                             </div>
                             <div className='w-full mt-6'>
                                 <Link
-                                    href="/storia"
+                                    href={ROUTES.story[locale]}
                                     className='inline-block border border-black text-black px-6 py-3 text-sm font-medium uppercase tracking-wide hover:bg-black hover:text-[#D6AB5D] transition-colors'
                                 >
-                                    Scopri la nostra storia
+                                    {t.history.cta}
                                 </Link>
                             </div>
                         </div>
@@ -44,7 +47,7 @@ function History() {
                     <div className="col-span-12 md:col-span-4 md:col-start-9 flex justify-center md:justify-end">
                         <ImageReveal
                            url="/media/GBI01691.jpg"
-                           alt="Un membro della famiglia Minichiello tra gli oliveti dell'Irpinia"
+                           alt={t.history.imageAlt}
                             className="relative overflow-hidden rounded-md w-full max-w-none md:max-w-[474px] aspect-[4/5] sm:aspect-[3/4] mt-8 md:mt-0"
                         />
                     </div>
