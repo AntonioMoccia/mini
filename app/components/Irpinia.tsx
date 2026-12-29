@@ -4,8 +4,9 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/all'
 import AnimatedText from './AnimatedText'
-import { ArrowRight } from 'lucide-react'
+import { useLocale } from '../context/locale'
 function FullScreenVideo() {
+    const { t } = useLocale()
     const videoRef = useRef<HTMLDivElement | null>(null)
     useGSAP(() => {
         gsap.registerPlugin(ScrollTrigger)
@@ -40,7 +41,7 @@ function FullScreenVideo() {
                     muted
                     loop
                     playsInline
-                    aria-label="Gli oliveti e il frantoio dell'Oleificio Minichiello in Irpinia"
+                    aria-label={t.irpinia.videoLabel}
                 >
                     <source src="/media/oleificio_minichiello_irpinia.mov" type="video/mp4" />
                 </video>
@@ -50,13 +51,11 @@ function FullScreenVideo() {
             <div className="px-5 my-10 w-screen flex items-center relative justify-center top-0 left-0 pointer-events-none">
                 <div className='max-w-[1442px] py-5 md:w-[50vw] text-white'>
                     <AnimatedText >
-                        <h2 className="text-white text-3xl font-bold mb-6">IRPINIA</h2>
+                        <h2 className="text-white text-3xl font-bold mb-6">{t.irpinia.title}</h2>
                     </AnimatedText>
                     <AnimatedText >
                         <p>
-                            L’Irpinia è il cuore verde della Campania, una terra interna di colline, montagne e acque limpide, dove la natura domina ancora il ritmo della vita, scandendo stagioni, silenzi e orizzonti aperti.
-                            Il suo nome nasce dal Hirpus, il lupo degli antichi Irpini: simbolo di forza, libertà e legame con il territorio. Un’eredità che vive ancora oggi nei borghi, nei boschi e nello spirito fiero di questa terra.
-                            Lontana dai percorsi più battuti, l’Irpinia è un luogo che si svela lentamente, a chi sa osservare e ascoltare. Un paesaggio vero, profondo, che racconta una storia millenaria fatta di natura, memoria e identità.
+                            {t.irpinia.text}
 
                         </p>
                     </AnimatedText>

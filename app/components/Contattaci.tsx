@@ -4,12 +4,15 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import { useLocale } from '../context/locale';
+import type { ContactError } from '../i18n/it';
 
 export default function Contattaci() {
+    const { t } = useLocale();
     const [form, setForm] = useState({ nome: '', email: '', messaggio: '' });
     const [sent, setSent] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState('');
+    const [error, setError] = useState<ContactError | null>(null);
 
     const headingRef = useRef(null);
     const formRef = useRef(null);
@@ -42,7 +45,7 @@ export default function Contattaci() {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setLoading(true);
-        setError('');
+        setError(null);
 
         try {
             const res = await fetch('/api/contatti', {
@@ -53,12 +56,13 @@ export default function Contattaci() {
 
             if (!res.ok) {
                 const data = await res.json().catch(() => ({}));
-                throw new Error(data.error ?? 'Invio non riuscito.');
+                setError(data.error in t.contact.errors ? data.error : 'unexpected');
+                return;
             }
 
             setSent(true);
-        } catch (err) {
-            setError(err instanceof Error ? err.message : 'Invio non riuscito.');
+        } catch {
+            setError('unexpected');
         } finally {
             setLoading(false);
         }
@@ -70,10 +74,9 @@ export default function Contattaci() {
                 {/* Heading */}
                 <div ref={headingRef} className="mb-14">
                     <p className="text-xs tracking-widest uppercase text-[#D6AB5D] font-light mb-4">
-                        Contattaci
-                    </p>
+                        {t.contact.eyebrow}                    </p>
                     <h2 className="text-4xl md:text-6xl font-light text-white leading-tight">
-                        Parliamo<br />di Ariella.
+                        {t.contact.title[0]}<br />{t.contact.title[1]}
                     </h2>
                 </div>
 
@@ -82,21 +85,21 @@ export default function Contattaci() {
                     {sent ? (
                         <div className="py-16">
                             <p className="text-[#D6AB5D] text-xs tracking-widest uppercase font-light mb-3">
-                                Messaggio inviato
+                                {t.contact.sentTitle}
                             </p>
                             <p className="text-white text-lg font-light">
-                                Ti risponderemo al più presto.
+                                {t.contact.sentText}
                             </p>
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit} className="flex flex-col gap-8">
-                            <Field label="Nome" name="nome" type="text" value={form.nome} onChange={handleChange} required />
-                            <Field label="Email" name="email" type="email" value={form.email} onChange={handleChange} required />
-                            <TextareaField label="Messaggio" name="messaggio" value={form.messaggio} onChange={handleChange} required />
+                            <Field label={t.contact.name} name="nome" type="text" value={form.nome} onChange={handleChange} required />
+                            <Field label={t.contact.email} name="email" type="email" value={form.email} onChange={handleChange} required />
+                            <TextareaField label={t.contact.message} name="messaggio" value={form.messaggio} onChange={handleChange} required />
 
                             {error && (
                                 <p className="text-red-400 text-xs tracking-widest uppercase font-light">
-                                    {error}
+                                    {t.contact.errors[error]}
                                 </p>
                             )}
 
@@ -106,7 +109,7 @@ export default function Contattaci() {
                                     disabled={loading}
                                     className="group text-xs tracking-widest uppercase font-light text-white cursor-pointer flex flex-col items-start gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    <span>{loading ? 'Invio in corso…' : 'Invia messaggio'}</span>
+                                    <span>{loading ? t.contact.sending : t.contact.submit}</span>
                                     <span className="block h-[1px] w-full bg-[#D6AB5D] transition-transform duration-300 origin-left group-hover:scale-x-110" />
                                 </button>
                             </div>

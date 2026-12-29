@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { SITE_DESCRIPTION, SITE_NAME } from './lib/site';
+import { it } from './i18n/it';
+import { SITE_NAME } from './lib/site';
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
         name: SITE_NAME,
         short_name: 'Oleificio Minichiello',
-        description: SITE_DESCRIPTION,
+        description: it.meta.siteDescription,
         start_url: '/',
         display: 'standalone',
         background_color: '#000000',

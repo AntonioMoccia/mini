@@ -7,10 +7,12 @@ import { useRef } from 'react'
 import AnimatedText from './AnimatedText'
 
 import ImageReveal from './ImageReveal'
+import { useLocale } from '../context/locale'
 
 
 
 function Ariella() {
+    const { t } = useLocale()
     const bottleRef = useRef(null)
     const containerRef = useRef(null)
     const secondSectionRef = useRef(null)
@@ -69,7 +71,7 @@ function Ariella() {
                     <Image
                         className=' max-h-[50vh] w-auto'
                         src="/media/bottle.png"
-                        alt="Bottiglia di olio extravergine d'oliva Ariella"
+                        alt={t.ariella.bottleAlt}
                         width={150}
                         height={200}
                         priority
@@ -101,7 +103,7 @@ function Ariella() {
                             <div className=' overflow-y-hidden'>
                                 <AnimatedText>
                                     <h1 className=' md:text-3xl text-xl font-bold '>
-                                        Ariella – Il nome, l’origine, l’emozione
+                                        {t.ariella.title}
                                     </h1>
                                 </AnimatedText>
                             </div>
@@ -109,10 +111,10 @@ function Ariella() {
                             <div className=' overflow-y-hidden'>
                                 <AnimatedText>
                                     <p className=' text-base md:text-lg mt-5 mb-4'>
-                                        Il nome Ariella racchiude la nostra storia di famiglia e, allo stesso tempo, la sensazione che desideriamo regalare a chi assaggia il nostro olio: leggerezza, armonia, autenticità. Un nome che richiama l’aria, il vento e il respiro profondo delle colline irpine.
+                                        {t.ariella.p1}
                                     </p>
                                     <p className=' text-base md:text-lg'>
-                                        Ariella nasce a Grottaminarda, nel cuore dell’Irpinia, tra colline verdi e oliveti esposti a costante ventilazione, a un’altitudine che favorisce forti escursioni termiche tra giorno e notte. Questo microclima unico, unito a terreni argilloso-calcarei, contribuisce allo sviluppo di profili aromatici intensi e ben definiti, preservando freschezza e complessità nel frutto.
+                                        {t.ariella.p2}
                                     </p>
                                 </AnimatedText>
 
@@ -133,7 +135,7 @@ function Ariella() {
                             <div className="col-span-12 md:col-span-4 md:col-start-1 flex justify-center md:justify-end">
                                 <ImageReveal
                                     url="/media/olio-1012.jpg"
-                                    alt="Bottiglia di olio extravergine d'oliva Ariella tra olive verdi e nere"
+                                    alt={t.ariella.imageAlt}
                                     className="relative overflow-hidden rounded-md w-full max-w-none md:max-w-[474px] aspect-[4/5] sm:aspect-[3/4] mt-8 md:mt-0"
                                 />
                             </div>
@@ -142,21 +144,20 @@ function Ariella() {
                                     <div className='w-full '>
                                         <AnimatedText>
                                             <h2 className=' md:text-4xl text-xl font-bold'>
-                                                OLIO EXTRAVERGINE
-                                                D’OLIVA 100% <span className=' text-[#D6AB5D]'>ITALIANO</span>
+                                                {t.ariella.oilTitle} <span className=' text-[#D6AB5D]'>{t.ariella.oilTitleAccent}</span>
                                             </h2>
                                         </AnimatedText>
                                     </div>
                                     <div className='w-full mt-6'>
                                         <AnimatedText>
                                             <p className='mb-4'>
-                                                È un blend equilibrato ottenuto dall’unione di tre cultivar: Olivella di Grottaminarda e Ogliarola, varietà autoctone che esprimono l’anima più autentica del territorio irpino, e Leccino, cultivar non autoctona selezionata per conferire rotondità, armonia ed eleganza al profilo sensoriale dell’olio.
+                                                {t.ariella.oilP1}
                                             </p>
                                             <p className='mb-4'>
-                                                Dall’unione di queste tre varietà nasce un olio extra vergine di oliva medio fruttato, armonico ed elegante, caratterizzato da sentori di pomodoro acerbo, erba verde e mandorla fresca, con un amaro e un piccante equilibrati e persistenti, tipici degli oli di alta qualità.
+                                                {t.ariella.oilP2}
                                             </p>
                                             <p>
-                                                Ariella è l’incontro tra natura, vento e sapere familiare, racchiuso in una bottiglia.
+                                                {t.ariella.oilP3}
                                             </p>
                                         </AnimatedText>
                                     </div>
