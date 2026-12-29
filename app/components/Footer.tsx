@@ -51,12 +51,21 @@ export default function Footer() {
     return (
         <footer className="w-full bg-black py-12 px-8 md:px-12">
             {/* Dati aziendali */}
-            <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-6 pb-8 mb-8 border-b border-white/10 text-[#9e9e9e] text-sm font-light leading-relaxed text-center md:text-left">
-                <address className="not-italic">
-                    <p className="text-white">Oleificio di Minichiello Franco e C. S.n.c.</p>
-                    <p>Contrada Bosco, 11</p>
-                    <p>83035 Grottaminarda (AV)</p>
-                </address>
+            <div className="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 pb-8 mb-8 border-b border-white/10 text-[#9e9e9e] text-sm font-light leading-relaxed text-center md:text-left">
+                <div>
+                    <Image
+                        src="/media/logo.svg"
+                        width={32}
+                        height={32}
+                        alt="Logo Oleificio Minichiello"
+                        className="mx-auto md:mx-0 mb-6"
+                    />
+                    <address className="not-italic">
+                        <p className="text-white">Oleificio di Minichiello Franco e C. S.n.c.</p>
+                        <p>Contrada Bosco, 11</p>
+                        <p>83035 Grottaminarda (AV)</p>
+                    </address>
+                </div>
                 <div className="md:text-right">
                     <p>P.IVA 00209370642</p>
                     {phones.map(({ label, number, href }) => (
@@ -71,14 +80,6 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-                {/* Logo */}
-                <Image
-                    src="/media/logo.svg"
-                    width={32}
-                    height={32}
-                    alt="Logo Oleificio Minichiello"
-                />
-
                 {/* Copyright */}
                 <p className="text-[#9e9e9e] text-xs tracking-widest uppercase font-light text-center">
                     © {new Date().getFullYear()} Oleificio Minichiello. Tutti i diritti riservati.
