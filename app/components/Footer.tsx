@@ -42,9 +42,34 @@ const legalLinks = [
     { name: 'Cookie Policy', href: 'https://www.iubenda.com/privacy-policy/23359686/cookie-policy' },
 ];
 
+const phones = [
+    { label: 'Telefono', number: '0825 446124', href: 'tel:+390825446124' },
+    { label: 'Cellulare', number: '327 568 0991', href: 'tel:+393275680991' },
+];
+
 export default function Footer() {
     return (
         <footer className="w-full bg-black py-12 px-8 md:px-12">
+            {/* Dati aziendali */}
+            <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-6 pb-8 mb-8 border-b border-white/10 text-[#9e9e9e] text-sm font-light leading-relaxed text-center md:text-left">
+                <address className="not-italic">
+                    <p className="text-white">Oleificio di Minichiello Franco e C. S.n.c.</p>
+                    <p>Contrada Bosco, 11</p>
+                    <p>83035 Grottaminarda (AV)</p>
+                </address>
+                <div className="md:text-right">
+                    <p>P.IVA 00209370642</p>
+                    {phones.map(({ label, number, href }) => (
+                        <p key={href}>
+                            {label}:{' '}
+                            <a href={href} className="whitespace-nowrap hover:text-[#D6AB5D] transition-colors duration-300">
+                                {number}
+                            </a>
+                        </p>
+                    ))}
+                </div>
+            </div>
+
             <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                 {/* Logo */}
                 <Image
